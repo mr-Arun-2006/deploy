@@ -9,17 +9,6 @@
 
 **MarketDx** is an academic market diagnosis platform developed for the Department of Computer Science & Engineering. It evaluates the daily structural condition of Indian stock markets using End-of-Day (EOD) data and provides explainable AI-driven insights — without making buy/sell predictions.
 
-### Project Members
-| Name | Roll Number |
-|------|------------|
-| Aakash R | 61232312001 |
-| Arun K | 61232312011 |
-| Arun R | 61232312012 |
-| Naveenkumar S | 61232312048 |
-
-**Guided by:** Dr B. Sujatha M.E., PhD (Dean-Academics)
-
----
 
 ## 🚀 Quick Deploy (3 Commands)
 
