@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MarketDx — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --v100:#f5f0ff;--v200:#ede5ff;--v300:#d4baff;--v400:#b388ff;
+  --v500:#9c5fff;--v600:#7c3aed;--v700:#5b21b6;--v800:#3b0764;
+  --white:#ffffff;--text:#1a0533;--text2:#4b3a6e;--text3:#8b7ba8;
+  --green:#10b981;--red:#ef4444;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--v800);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.orb1{width:500px;height:500px;background:var(--v600);top:-100px;left:-100px;animation:float1 8s ease-in-out infinite}
+.orb2{width:400px;height:400px;background:var(--v400);bottom:-80px;right:-80px;animation:float2 10s ease-in-out infinite}
+.orb3{width:300px;height:300px;background:#a855f7;top:50%;left:50%;transform:translate(-50%,-50%);animation:float3 12s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-40px)}}
+@keyframes float3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-45%,-55%)}}
+
+.card{position:relative;z-index:1;background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:28px;padding:2.5rem 2.25rem;width:100%;max-width:420px;box-shadow:0 32px 80px rgba(0,0,0,0.4)}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:2rem}
+.logo-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--v400),var(--v300));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 20px rgba(180,136,255,.5)}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;letter-spacing:-0.5px}
+.logo-sub{font-size:.65rem;color:var(--v300);letter-spacing:2.5px;text-transform:uppercase;margin-top:-2px}
+.tagline{text-align:center;color:rgba(255,255,255,0.55);font-size:.82rem;margin-bottom:2rem;line-height:1.5}
+.tagline strong{color:var(--v300)}
+
+.tabs{display:flex;background:rgba(255,255,255,0.08);border-radius:12px;padding:4px;margin-bottom:1.75rem}
+.tab{flex:1;padding:8px;border:none;background:transparent;color:rgba(255,255,255,0.5);font-family:'Syne',sans-serif;font-weight:600;font-size:.82rem;border-radius:9px;cursor:pointer;transition:all .2s}
+.tab.active{background:rgba(255,255,255,0.15);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+
+.form-group{margin-bottom:1rem}
+label{display:block;font-size:.75rem;color:rgba(255,255,255,0.6);letter-spacing:.5px;margin-bottom:5px;text-transform:uppercase}
+input{width:100%;padding:12px 14px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.15);border-radius:12px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:all .2s}
+input::placeholder{color:rgba(255,255,255,0.3)}
+input:focus{border-color:var(--v400);background:rgba(255,255,255,0.12);box-shadow:0 0 0 3px rgba(180,136,255,0.15)}
+
+.role-select{display:flex;gap:8px;margin-bottom:1.25rem}
+.role-btn{flex:1;padding:9px;border:1.5px solid rgba(255,255,255,0.15);border-radius:10px;background:transparent;color:rgba(255,255,255,0.5);font-size:.78rem;font-family:'Syne',sans-serif;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.role-btn.active{border-color:var(--v400);background:rgba(180,136,255,0.15);color:var(--v300)}
+
+.btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--v600),var(--v500));border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.error{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#fca5a5;border-radius:10px;padding:9px 12px;font-size:.82rem;margin-bottom:1rem;display:none}
+.success{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;border-radius:10px;padding:9px 12px;font-size:.82rem;margin-bottom:1rem;display:none}
+
+.hint{text-align:center;margin-top:1.25rem;font-size:.75rem;color:rgba(255,255,255,0.35)}
+.hint strong{color:var(--v300)}
+
+.demo-creds{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 14px;margin-top:1rem;font-size:.75rem;color:rgba(255,255,255,0.45);text-align:center}
+.demo-creds span{color:var(--v300)}
+</style>
+</head>
+<body>
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">📈</div>
+    <div>
+      <div class="logo-text">MarketDx</div>
+      <div class="logo-sub">Market Diagnosis</div>
+    </div>
+  </div>
+  <p class="tagline"><strong>Structural Intelligence</strong> for Indian Equity Markets<br/>NSE &amp; BSE · EOD · Explainable AI</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('login')">Sign In</button>
+    <button class="tab" onclick="switchTab('register')">Register</button>
+  </div>
+
+  <div id="errorBox" class="error"></div>
+  <div id="successBox" class="success"></div>
+
+  <!-- Login Form -->
+  <div id="loginForm">
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+    <button class="btn" id="loginBtn" onclick="doLogin()">Sign In to MarketDx</button>
+    <div class="demo-creds">
+      Demo admin: <span>admin@marketdx.com</span> / <span>Admin@123</span>
+    </div>
+  </div>
+
+  <!-- Register Form -->
+  <div id="registerForm" style="display:none">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="Your full name" />
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="regEmail" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="regPassword" placeholder="Min 6 characters" onkeydown="if(event.key==='Enter')doRegister()" />
+    </div>
+    <button class="btn" id="registerBtn" onclick="doRegister()">Create Account</button>
+  </div>
+
+  <div class="hint">Diagnosis, Not Prediction. · <strong>Academic Framework</strong></div>
+</div>
+
+<script>
+const API = '/api';
+
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((el,i) => el.classList.toggle('active', (i===0&&t==='login')||(i===1&&t==='register')));
+  document.getElementById('loginForm').style.display = t==='login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = t==='register' ? '' : 'none';
+  clearMessages();
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  el.textContent = msg; el.style.display = 'block';
+  document.getElementById('successBox').style.display = 'none';
+}
+function showSuccess(msg) {
+  const el = document.getElementById('successBox');
+  el.textContent = msg; el.style.display = 'block';
+  document.getElementById('errorBox').style.display = 'none';
+}
+function clearMessages() {
+  document.getElementById('errorBox').style.display = 'none';
+  document.getElementById('successBox').style.display = 'none';
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!email || !password) return showError('Please enter email and password.');
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Signing in...';
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Login failed');
+    localStorage.setItem('mdx_token', data.access_token);
+    localStorage.setItem('mdx_role', data.role);
+    localStorage.setItem('mdx_name', data.full_name || 'User');
+    window.location.href = '/dashboard.html';
+  } catch(e) {
+    showError(e.message);
+    btn.disabled = false; btn.textContent = 'Sign In to MarketDx';
+  }
+}
+
+async function doRegister() {
+  const full_name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  if (!full_name || !email || !password) return showError('All fields are required.');
+  if (password.length < 6) return showError('Password must be at least 6 characters.');
+  const btn = document.getElementById('registerBtn');
+  btn.disabled = true; btn.textContent = 'Creating account...';
+  try {
+    const res = await fetch(`${API}/auth/register`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({full_name, email, password})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Registration failed');
+    localStorage.setItem('mdx_token', data.access_token);
+    localStorage.setItem('mdx_role', data.role);
+    localStorage.setItem('mdx_name', data.full_name || 'User');
+    showSuccess('Account created! Redirecting...');
+    setTimeout(() => window.location.href = '/dashboard.html', 1000);
+  } catch(e) {
+    showError(e.message);
+    btn.disabled = false; btn.textContent = 'Create Account';
+  }
+}
+
+// Redirect if already logged in
+if (localStorage.getItem('mdx_token')) window.location.href = '/dashboard.html';
+</script>
+</body>
+</html>
